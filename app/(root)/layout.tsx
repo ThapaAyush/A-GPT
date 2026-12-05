@@ -1,6 +1,6 @@
 import { onBoard } from '@/features/auth/action/onboard'
 import { auth } from '@clerk/nextjs/server'
-import React, { Children } from 'react'
+import React from 'react'
 
 const RootGrouplayout = async ({ children }: { children: React.ReactNode }) => {
     await auth.protect();

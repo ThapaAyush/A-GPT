@@ -33,6 +33,7 @@ model Conversation {
   updatedAt DateTime @updatedAt
 }
 
+
 model Message {
   id             String       @id @default(cuid())
   conversationId String
@@ -43,3 +44,4 @@ model Message {
 
   @@index([conversationId])
 }
+
