@@ -36,11 +36,45 @@ export const viewport: Viewport = {
   ],
 }
 
+/** Normalizes Clerk redirect/route env values so stray quotes or backslashes cannot break `new URL()`. */
+function sanitizeClerkUrl(value: string | undefined, fallback: string): string {
+  const cleaned = value
+    ?.trim()
+    .replace(/^['"]|['"]$/g, "")
+    .replace(/\\+$/g, "")
+  if (!cleaned) {
+    return fallback
+  }
+
+  try {
+    if (cleaned.startsWith("/") && !cleaned.startsWith("//")) {
+      new URL(cleaned, "https://example.com")
+      return cleaned
+    }
+    return new URL(cleaned).toString()
+  } catch {
+    return fallback
+  }
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const signInUrl = sanitizeClerkUrl(
+    process.env.NEXT_PUBLIC_CLERK_SIGN_IN_URL,
+    "/sign-in"
+  )
+  const signInFallbackRedirectUrl = sanitizeClerkUrl(
+    process.env.NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL,
+    "/"
+  )
+  const signUpFallbackRedirectUrl = sanitizeClerkUrl(
+    process.env.NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL,
+    "/"
+  )
+
   return (
     <html
       lang="en"
@@ -53,7 +87,11 @@ export default function RootLayout({
       )}
     >
       <body>
-        <ClerkProvider>
+        <ClerkProvider
+          signInUrl={signInUrl}
+          signInFallbackRedirectUrl={signInFallbackRedirectUrl}
+          signUpFallbackRedirectUrl={signUpFallbackRedirectUrl}
+        >
           <QueryProvider>
             <ThemeProvider
               attribute="class"
