@@ -20,6 +20,8 @@ import { CHAT_SYSTEM_PROMPT } from "@/features/ai/utils/system-prompt"
 import { requireUser } from "@/features/auth/action/require-user"
 import { prisma } from "@/lib/db"
 
+export const maxDuration = 60
+
 const MAX_AUTO_TITLE_LENGTH = 60
 
 const VALID_THINKING_LEVELS = new Set<GeminiThinkingLevel>([
@@ -158,7 +160,7 @@ function getUserFacingStreamError(error: unknown): string {
       msg.includes("api_key_invalid") ||
       msg.includes("permission_denied")
     ) {
-      return "Invalid or unauthorized Gemini API key. Check GEMINI_API_KEY in .env."
+      return "Invalid or unauthorized Gemini API key. Check your GEMINI_API_KEY environment variable."
     }
     if (
       error.statusCode === 404 ||

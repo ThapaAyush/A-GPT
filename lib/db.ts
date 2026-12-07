@@ -20,7 +20,7 @@ function createPrismaClient() {
   }
 
   // Prisma 7+ uses driver adapters instead of baking the connection into the client.
-  const adapter = new PrismaPg({ connectionString: url })
+  const adapter = new PrismaPg({ connectionString: url, max: 5 })
   return new PrismaClient({ adapter })
 }
 
@@ -34,7 +34,7 @@ if (
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient()
 
+globalForPrisma.prisma = prisma
 if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma
   globalForPrisma.prismaSchemaSignature = SCHEMA_SIGNATURE
 }
