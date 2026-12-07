@@ -34,7 +34,7 @@ export function ChatComposer({
     const textareaRef = React.useRef<HTMLTextAreaElement>(null);
 
     React.useEffect(() => {
-        if (autoFocus) {
+        if (autoFocus && !window.matchMedia("(pointer: coarse)").matches) {
             textareaRef.current?.focus();
         }
     }, [autoFocus]);
@@ -66,9 +66,12 @@ export function ChatComposer({
     return (
         <form
             onSubmit={(event) => void handleSubmit(event)}
-            className={cn("mx-auto w-full max-w-3xl px-4 pb-4 md:px-6", className)}
+            className={cn(
+                "w-full px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4 md:px-6 md:pb-4",
+                className
+            )}
         >
-            <InputGroup className="h-auto min-h-14 rounded-3xl border-border/80 bg-background shadow-sm dark:bg-input/40">
+            <InputGroup className="h-auto min-h-13 rounded-3xl border-border/80 bg-background shadow-sm md:min-h-14 dark:bg-input/40">
                 <InputGroupTextarea
                     ref={textareaRef}
                     value={value}
@@ -78,22 +81,22 @@ export function ChatComposer({
                     aria-label="Message A-GPT"
                     disabled={isSending}
                     rows={1}
-                    className="max-h-48 min-h-12 py-3.5 pl-4 text-[15px] leading-relaxed"
+                    className="max-h-40 min-h-11 py-3 pl-4 text-base leading-relaxed sm:max-h-48 md:min-h-12 md:py-3.5 md:text-[15px]"
                 />
-                <InputGroupAddon align="inline-end" className="pr-2 pb-2 self-end">
+                <InputGroupAddon align="inline-end" className="self-end pr-1.5 pb-1.5 md:pr-2 md:pb-2">
                     <InputGroupButton
                         type="submit"
                         size="icon-sm"
                         variant="default"
                         disabled={!canSend}
-                        className="size-9 rounded-full"
+                        className="size-10 rounded-full md:size-9"
                         aria-label="Send message"
                     >
                         {isSending ? <Spinner /> : <ArrowUpIcon />}
                     </InputGroupButton>
                 </InputGroupAddon>
             </InputGroup>
-            <p className="mt-2 text-center text-xs text-muted-foreground">
+            <p className="mt-1.5 text-center text-[11px] text-muted-foreground sm:mt-2 sm:text-xs">
                 A-GPT can make mistakes. Check important info.
             </p>
         </form>

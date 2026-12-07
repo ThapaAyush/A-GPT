@@ -18,7 +18,7 @@ export function ChatShell({
     <TooltipProvider>
       <SidebarProvider defaultOpen={defaultOpen}>
         <AppSidebar />
-        <SidebarInset className="flex h-dvh flex-col overflow-hidden">
+        <SidebarInset className="flex h-dvh min-w-0 flex-col overflow-hidden">
           {children}
         </SidebarInset>
       </SidebarProvider>

@@ -43,7 +43,7 @@ export function ChatMessages({ messages, status }: ChatMessagesProps) {
 
     return (
         <Conversation>
-            <ConversationContent className="mx-auto w-full max-w-3xl py-8">
+            <ConversationContent className="w-full px-3 py-4 sm:px-4 sm:py-6 md:px-6 md:py-8">
                 {messages.map((message) => {
                     const text = getMessageText(message);
                     if (
@@ -66,7 +66,7 @@ export function ChatMessages({ messages, status }: ChatMessagesProps) {
                 {isWaiting ? (
                     <Message from="assistant">
                         <MessageContent>
-                            <Loader />
+                            <Loader className="self-start" />
                         </MessageContent>
                     </Message>
                 ) : null}
