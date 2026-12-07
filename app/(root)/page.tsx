@@ -1,15 +1,8 @@
-import { UserButton } from "@clerk/nextjs"
+import { redirect } from "next/navigation"
 
-import { ModeToggle } from "@/components/ui/mode-toggle"
+import { startNewChat } from "@/features/home/actions/start-new-chat"
 
-export default function Page() {
-  return (
-    <main className="flex min-h-svh items-start justify-between p-6">
-      <h1 className="text-2xl font-semibold">Hello World</h1>
-      <div className="flex items-center gap-3">
-        <ModeToggle />
-        <UserButton />
-      </div>
-    </main>
-  )
+export default async function HomePage() {
+  const conversationId = await startNewChat()
+  redirect(`/c/${conversationId}`)
 }

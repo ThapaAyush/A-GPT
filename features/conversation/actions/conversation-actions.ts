@@ -10,6 +10,7 @@ const MAX_TITLE_LENGTH = 200
 const conversationSelect = {
   id: true,
   title: true,
+  pinned: true,
   createdAt: true,
   updatedAt: true,
 } as const
@@ -17,6 +18,7 @@ const conversationSelect = {
 export type ConversationListItem = {
   id: string
   title: string
+  pinned: boolean
   createdAt: Date
   updatedAt: Date
 }
@@ -37,7 +39,8 @@ export type CreateConversationInput = {
 }
 
 export type UpdateConversationInput = {
-  title: string
+  title?: string
+  pinned?: boolean
 }
 
 /** Validates and trims a conversation ID before querying. */
@@ -82,13 +85,13 @@ async function assertOwnsConversation(
   return conversation
 }
 
-/** Lists all conversations owned by the current user, newest first. */
+/** Lists all conversations owned by the current user, pinned first then newest. */
 export async function listConversation(): Promise<ConversationListItem[]> {
   const user = await requireUser()
 
   return prisma.conversation.findMany({
     where: { userId: user.id },
-    orderBy: { updatedAt: "desc" },
+    orderBy: [{ pinned: "desc" }, { updatedAt: "desc" }],
     select: conversationSelect,
   })
 }
@@ -140,18 +143,34 @@ export async function createConversation(
   return conversation
 }
 
-/** Updates a conversation title after verifying ownership. */
+/** Updates a conversation title and/or pinned state after verifying ownership. */
 export async function updateConversation(
   conversationId: string,
   data: UpdateConversationInput
 ): Promise<ConversationListItem> {
   const user = await requireUser()
   const { id } = await assertOwnsConversation(conversationId, user.id)
-  const title = normalizeTitle(data.title)
+
+  if (data.title === undefined && data.pinned === undefined) {
+    throw new Error("At least one conversation field must be updated.")
+  }
+
+  const updateData: { title?: string; pinned?: boolean } = {}
+
+  if (data.title !== undefined) {
+    updateData.title = normalizeTitle(data.title)
+  }
+
+  if (data.pinned !== undefined) {
+    if (typeof data.pinned !== "boolean") {
+      throw new Error("Pinned must be a boolean.")
+    }
+    updateData.pinned = data.pinned
+  }
 
   const updated = await prisma.conversation.update({
     where: { id, userId: user.id },
-    data: { title },
+    data: updateData,
     select: conversationSelect,
   })
 

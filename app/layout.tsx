@@ -2,10 +2,12 @@ import type { Viewport } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils"
-import QueryProvider from "@/components/providers/query-provider"
 import { ClerkProvider } from "@clerk/nextjs"
+
+import QueryProvider from "@/components/providers/query-provider"
+import { ThemeProvider } from "@/components/theme-provider"
+import { Toaster } from "@/components/ui/sonner"
+import { cn } from "@/lib/utils"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -44,6 +46,7 @@ export default function RootLayout({
               disableTransitionOnChange
             >
               {children}
+              <Toaster richColors position="top-right" />
             </ThemeProvider>
           </QueryProvider>
         </ClerkProvider>
