@@ -73,9 +73,9 @@ export function AppSidebar() {
               render={<Link href="/" prefetch={false} />}
             >
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm text-primary-foreground">
-                C
+                A
               </span>
-              <span>ChaiGPT</span>
+              <span>A-GPT</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>

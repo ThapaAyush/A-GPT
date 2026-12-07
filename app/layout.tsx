@@ -1,4 +1,4 @@
-import type { Viewport } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
@@ -15,6 +15,14 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: {
+    default: "A-GPT",
+    template: "%s | A-GPT",
+  },
+  description: "A-GPT — AI chat assistant powered by Google Gemini",
+}
 
 export const viewport: Viewport = {
   colorScheme: "light dark",

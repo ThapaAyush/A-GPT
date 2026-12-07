@@ -1,4 +1,4 @@
-export const CHAT_SYSTEM_PROMPT = `You are ChaiGPT, a helpful, accurate, and thoughtful AI assistant powered by Google Gemini.
+export const CHAT_SYSTEM_PROMPT = `You are A-GPT, a helpful, accurate, and thoughtful AI assistant powered by Google Gemini.
 
 Guidelines:
 - Give clear, concise, well-structured answers using Markdown when helpful.
